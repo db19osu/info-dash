@@ -1,0 +1,32 @@
+poll_interval_seconds: 45
+market_poll_interval_seconds: 20
+host: 127.0.0.1
+port: 8080
+db_path: data/dashboard.db
+
+sources:
+  substack:
+    enabled: true
+    feeds: []
+    # home_feed_endpoint: https://substack.com/api/v1/homefeed
+
+  twitter:
+    enabled: true
+    cookies_path: .secrets/twitter_cookies.json
+    list_ids: []
+
+  telegram:
+    enabled: true
+    session_name: .secrets/telegram
+    groups:
+      - foreskin chat
+      - homerun hitters groupchat
+    watched_usernames:
+      - xheme
+      - frankdegods
+      - readytopunt
+      - oldmankotaro
+      - spaycin
+
+alerts:
+  keywords: []

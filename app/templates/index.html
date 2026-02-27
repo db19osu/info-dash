@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Singular Info Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="screen-glow"></div>
+    <header class="topbar">
+      <div>
+        <h1>Singular Info Dashboard</h1>
+        <p class="subtitle">One stream. Substack + X Lists + Telegram + market alerts.</p>
+      </div>
+      <div class="status-wrap">
+        <span class="status-pill" id="status-substack">Substack: --</span>
+        <span class="status-pill" id="status-twitter">X: --</span>
+        <span class="status-pill" id="status-telegram">Telegram: --</span>
+        <span class="status-pill" id="status-markets">Markets: --</span>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="source-tabs">
+        <button data-source="all" class="tab active">All</button>
+        <button data-source="substack" class="tab">Substack</button>
+        <button data-source="twitter" class="tab">X</button>
+        <button data-source="telegram" class="tab">Telegram</button>
+      </div>
+
+      <input id="text-filter" class="text-filter" placeholder="Filter stream text/author" />
+      <label class="checkbox-line">
+        <input type="checkbox" id="bookmarked-only" />
+        Bookmarked only
+      </label>
+      <button id="refresh-btn" class="ghost-btn">Refresh</button>
+    </section>
+
+    <main class="layout">
+      <section class="timeline-panel">
+        <div class="panel-head">
+          <h2>Unified Stream</h2>
+          <span id="stream-count">0 items</span>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h3>Bookmarks</h3>
+          <div id="bookmarks" class="stack"></div>
+        </section>
+
+        <section class="panel">
+          <h3>Keyword Alerts</h3>
+          <form id="keyword-form" class="inline-form">
+            <input id="keyword-input" placeholder="keyword" required />
+            <select id="keyword-source">
+              <option value="">Any source</option>
+              <option value="substack">Substack</option>
+              <option value="twitter">X</option>
+              <option value="telegram">Telegram</option>
+            </select>
+            <button type="submit">Add</button>
+          </form>
+          <div id="keyword-alerts" class="stack"></div>
+        </section>
+
+        <section class="panel">
+          <h3>Price Alerts</h3>
+          <form id="watch-form" class="inline-form">
+            <select id="watch-market">
+              <option value="dexscreener">Dexscreener</option>
+              <option value="tradingview">TradingView (via Binance)</option>
+            </select>
+            <input id="watch-reference" placeholder="0x.. or BINANCE:BTCUSDT" required />
+            <select id="watch-direction">
+              <option value="above">Above</option>
+              <option value="below">Below</option>
+            </select>
+            <input id="watch-threshold" placeholder="Threshold" type="number" step="any" required />
+            <input id="watch-label" placeholder="Optional label" />
+            <button type="submit">Set</button>
+          </form>
+          <div id="price-watches" class="stack"></div>
+        </section>
+
+        <section class="panel">
+          <h3>Chart Launcher</h3>
+          <form id="chart-form" class="inline-form horizontal">
+            <input id="chart-reference" placeholder="Token address or BINANCE:BTCUSDT" required />
+            <button type="submit">Open Dex + TV</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h3>Triggered Alerts</h3>
+          <div id="triggered-alerts" class="stack"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script>
+      window.DASHBOARD_CONFIG = {
+        pollInterval: {{ poll_interval_seconds }},
+        marketPollInterval: {{ market_poll_interval_seconds }},
+      };
+    </script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

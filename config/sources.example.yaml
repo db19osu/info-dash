@@ -1,0 +1,41 @@
+poll_interval_seconds: 45
+market_poll_interval_seconds: 20
+host: 127.0.0.1
+port: 8080
+db_path: data/dashboard.db
+
+sources:
+  substack:
+    enabled: true
+    # Add one RSS feed URL per creator/publication.
+    # For private/paid feeds, use a private feed URL or set SUBSTACK_SESSION_COOKIE.
+    feeds:
+      - name: Example Creator
+        url: https://example.substack.com/feed
+    # Optional unofficial endpoint for authenticated home feed.
+    # home_feed_endpoint: https://substack.com/api/v1/homefeed
+
+  twitter:
+    enabled: true
+    cookies_path: .secrets/twitter_cookies.json
+    list_ids:
+      - "123456789012345678"
+      - "987654321098765432"
+
+  telegram:
+    enabled: true
+    session_name: .secrets/telegram
+    groups:
+      - foreskin chat
+      - homerun hitters groupchat
+    watched_usernames:
+      - xheme
+      - frankdegods
+      - readytopunt
+      - oldmankotaro
+      - spaycin
+
+alerts:
+  keywords:
+    - solana
+    - launch

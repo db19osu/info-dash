@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.venv312/
+.env
+.secrets/
+data/
+.DS_Store
+SETUP_INPUTS.local.md
+.clang-module-cache/
+.swift-module-cache/
